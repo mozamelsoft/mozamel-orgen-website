@@ -1421,3 +1421,13 @@ a {
 .map-btn:hover {
     background-color: #3367D6;
 }
+/* Download guidance row and requested APK button */
+.download-help{display:flex;align-items:center;gap:16px;margin:0 0 28px;padding:18px 22px;border:1px solid rgba(108,92,231,.18);border-right:5px solid var(--primary);border-radius:18px;background:linear-gradient(135deg,#f4f1ff,#fff7fb);box-shadow:0 8px 24px rgba(35,35,70,.07)}
+.download-help-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:white;font-size:25px}
+.download-help-text{flex:1}.download-help-text strong{display:block;color:var(--dark);margin-bottom:3px}
+.download-help-text p{color:var(--text-light);font-size:14px;margin:0}
+.download-help-link,.bori-download-button{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;background:var(--primary);color:white!important;font-weight:800;text-align:center;transition:.25s ease}
+.download-help-link:hover,.bori-download-button:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.bori-download-card{border-color:rgba(232,67,147,.25)}
+.bori-download-card .bori-download-button{background:linear-gradient(135deg,var(--pink),var(--primary))}
+@media(max-width:640px){.download-help{align-items:flex-start;flex-wrap:wrap;padding:16px}.download-help-text{flex-basis:calc(100% - 64px)}.download-help-link{width:100%}}

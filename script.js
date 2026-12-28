@@ -106,19 +106,25 @@ document.addEventListener("DOMContentLoaded", () => {
     فتح الروابط الخارجية في نافذة جديدة.
     */
 
-    const externalLinks =
-        document.querySelectorAll(
-            'a[target="_blank"]'
-        );
-
-
+    const externalLinks = document.querySelectorAll('a[href^="https://"], a[href^="http://"]');
     externalLinks.forEach(link => {
-
-        link.setAttribute(
-            "rel",
-            "noopener noreferrer"
-        );
-
+        link.setAttribute("rel", "noopener noreferrer");
+        link.addEventListener("click", event => {
+            const destination = new URL(link.href, window.location.href);
+            if (destination.origin === window.location.origin) return;
+            const ua = navigator.userAgent;
+            const isAndroidWebView = /Android/i.test(ua) &&
+                (/;\s*wv\)/i.test(ua) || /Version\/\d+.*Chrome/i.test(ua));
+            if (isAndroidWebView) {
+                event.preventDefault();
+                const fallback = encodeURIComponent(destination.href);
+                const intentUrl = "intent://" + destination.host + destination.pathname +
+                    destination.search + destination.hash +
+                    "#Intent;scheme=" + destination.protocol.replace(":", "") +
+                    ";package=com.android.chrome;S.browser_fallback_url=" + fallback + ";end";
+                window.location.href = intentUrl;
+            }
+        });
     });
 
 
